@@ -847,9 +847,10 @@ button{font:inherit}
 @media (max-width:767px){.lx-tab{padding:11px 14px;font-size:14px}.lx-tabs__stage{border-radius:0 20px 20px 20px}.lx-tabpanel__art{height:240px}.art-analytics .k2{left:auto;right:22px}}
 
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none !important;transition:none !important}
-  .lx-rv{opacity:1;transform:none}
-  .lx-words .w>span{transform:none}
+  /* gentle mode: keep fades, typing and tab demos; drop big movement */
+  .lx-rv{transform:none !important}
+  .lx-words .w>span{transform:none !important}
+  [data-parallax]{transform:none !important}
   .lx-fill .fw{color:var(--lx-ink)}
   .lx-node{opacity:1;scale:1}
   .lx-hero2 .lx-badge,.lx-hero2 .lead,.lx-hero2 .kicker,.lx-hero2 .lx-hero__ctas,.lx-hero2 .lx-hero__title .w{opacity:1;transform:none}
@@ -947,7 +948,6 @@ button{font:inherit}
 @keyframes lxRing{0%{stroke-dashoffset:100}12%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
 .lx-code__chip b{display:block;font-size:14px;color:#fff}
 .lx-code__chip small{font-size:12px;color:rgba(255,255,255,.55)}
-@media (prefers-reduced-motion:reduce){.lx-code .ln{width:auto;animation:none!important}.lx-code__chip circle.p{stroke-dashoffset:0;animation:none!important}}
 @media (max-width:767px){.lx-code__body{font-size:12px;padding:14px 14px 70px;min-height:0}.lx-code__chip{padding:8px 12px 8px 8px}.lx-code__chip svg{width:32px;height:32px}}
 .art-analytics .line{vector-effect:none;stroke-width:2.6}
 @media (max-width:767px){#panel-analytics .lx-tabpanel__art{height:290px}.art-analytics .next{max-width:70%;padding:8px 11px}.art-analytics .next b{font-size:12px}.lx-code__body{padding-bottom:86px}}

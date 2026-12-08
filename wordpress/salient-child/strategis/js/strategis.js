@@ -146,7 +146,7 @@
   $$('[data-typer]').forEach(function(box){
     var words=box.getAttribute('data-typer').split('|'), out=$('.lx-type',box), ask=$('.ask',box), isAI=box.classList.contains('lx-mock--ai');
     var w=0, visible=false, timer=null, running=false;
-    var reduceT=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduceT=false; /* typing demo runs even with reduced motion (small, contained) */
     function later(fn,ms){timer=setTimeout(fn,ms);}
     function type(txt,i){
       if(!visible){running=false;return;}
@@ -188,8 +188,7 @@
     function edges(){ if(!lst) return; var m=lst.scrollWidth-lst.clientWidth; lst.classList.toggle('fade-l',lst.scrollLeft>4); lst.classList.toggle('fade-r',m>4&&lst.scrollLeft<m-4); }
     if(lst){ lst.addEventListener('scroll',edges,{passive:true}); window.addEventListener('resize',edges); edges(); }
     /* auto-advance: progress bar on the active tab; pauses on hover/focus/off-screen/hidden tab */
-    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!reduce && btns.length>1){
+    if(btns.length>1){
       tabs.classList.add('is-auto','is-paused');
       btns.forEach(function(b,i){
         var bar=document.createElement('i'); bar.className='lx-tab__bar'; bar.setAttribute('aria-hidden','true'); b.appendChild(bar);
