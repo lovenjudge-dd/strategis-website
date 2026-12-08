@@ -1,0 +1,4 @@
+.DS_Store
+*.zip
+!wordpress/strategis-sections.zip
+!wordpress/salient-child-strategis.zip

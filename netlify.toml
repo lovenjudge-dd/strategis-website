@@ -1,0 +1,13 @@
+[build]
+  publish = "."
+
+# DRAFT: keep the .netlify.app preview out of search results. Remove before real launch.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
