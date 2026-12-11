@@ -1450,3 +1450,9 @@ html:has(.v3-page):not(.v3-nav-fixed) .lx-nav{top:auto}
 .v3-tools__ai.is-in .lx-code .ln{animation:lxCodeType 10s var(--d) steps(var(--n)) infinite}
 .v3-tools__ai.is-in .lx-code__chip circle.p{animation:lxRing 10s 5.6s infinite}
 .v3-tools__ai .lx-off,.v3-tools__ai.lx-off *{animation-play-state:running}
+/* V3 client logo marquee */
+.v3-marq__track{gap:56px}
+.v3-marq__track .v3-logo{height:40px;width:auto;flex:none;filter:grayscale(1);opacity:.6;transition:filter .4s,opacity .4s}
+.v3-marq__track .v3-logo:hover{filter:none;opacity:1}
+.v3-marq__track i{opacity:.6}
+@media (max-width:767px){.v3-marq__track .v3-logo{height:30px}.v3-marq__track{gap:36px}}
