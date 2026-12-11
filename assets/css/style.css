@@ -1412,3 +1412,9 @@ html:has(.v3-page):not(.v3-nav-fixed) .lx-logo img{height:46px}
 @keyframes v3NavIn{from{transform:translateY(-110%)}}
 @media (max-width:767px){html:has(.v3-page) .v3-hero{padding-top:120px}html:has(.v3-page):not(.v3-nav-fixed) .lx-logo img{height:30px}html.v3-nav-fixed:has(.v3-page) .lx-logo img{height:26px}}
 html:has(.v3-page):not(.v3-nav-fixed) .lx-nav{top:auto}
+/* V3 serif swap: Fraunces (warmer, wider, friendlier than Instrument Serif) */
+.v3-page,html:has(.v3-page) .lx-mnav{--v3-serif:'Fraunces','Iowan Old Style',Georgia,serif}
+.v3-page :is(.v3-hero__title,.lx-h2,.v3-who__txt b,.v3-duo__card h3,.v3-quote blockquote,.v3-stat b,.v3-note,.v3-float--roi b,.v3-team__nums b,.v3-lead figcaption b,.v3-row b),html:has(.v3-page) .lx-mnav :is(summary,>a){font-family:var(--v3-serif);font-weight:400;font-variation-settings:"opsz" 144,"SOFT" 50;letter-spacing:-.035em}
+.v3-page .v3-hero__title{font-size:clamp(54px,6.4vw,104px);line-height:.98}
+.v3-page .lx-h2{font-size:clamp(44px,5.6vw,92px);line-height:1}
+.v3-page .lx-h2 em,.v3-page .v3-hero__title .hl{font-weight:350}
