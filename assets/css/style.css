@@ -1225,3 +1225,6 @@ button{font:inherit}
 @media (max-width:1024px){.v3-team__grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:767px){.v3-team__grid{grid-template-columns:1fr 1fr}.v3-team__grid .v3-person:first-child{grid-row:auto}}
 .v3-marq{min-width:0;width:100%}
+.v3-work__grid{align-items:start}
+.v3-work:first-child .v3-work__img{flex:none;aspect-ratio:4/3.4;min-height:0}
+@media (min-width:1025px){.v3-work__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
