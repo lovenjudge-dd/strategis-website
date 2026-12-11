@@ -1403,3 +1403,12 @@ html:has(.v3-page) .v3-hero{padding-top:70px}
 .v3-page .v3-hero__title .hl{background:linear-gradient(var(--lx-lime),var(--lx-lime)) 0 88%/0% .3em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.1s .5s var(--lx-ease)}
 .v3-page .v3-hero.is-in .v3-hero__title .hl{background-size:100% .3em}
 @media (max-width:767px){html:has(.v3-page) .v3-hero{padding-top:40px}}
+/* V3 nav: sits in the page at the top; a compact bar slides in only after scrolling */
+html:has(.v3-page) .lx-nav{position:absolute;left:0;right:0;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:has(.v3-page) .v3-hero{padding-top:170px}
+html.v3-nav-fixed:has(.v3-page) .lx-nav{position:fixed;top:0;padding:12px 0;background:rgba(243,244,246,.86)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;box-shadow:0 1px 0 rgba(28,28,25,.08)!important;animation:v3NavIn .55s var(--lx-ease) both}
+html.v3-nav-fixed:has(.v3-page) .lx-logo img{height:32px}
+html:has(.v3-page):not(.v3-nav-fixed) .lx-logo img{height:46px}
+@keyframes v3NavIn{from{transform:translateY(-110%)}}
+@media (max-width:767px){html:has(.v3-page) .v3-hero{padding-top:120px}html:has(.v3-page):not(.v3-nav-fixed) .lx-logo img{height:30px}html.v3-nav-fixed:has(.v3-page) .lx-logo img{height:26px}}
+html:has(.v3-page):not(.v3-nav-fixed) .lx-nav{top:auto}

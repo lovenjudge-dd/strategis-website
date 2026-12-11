@@ -292,6 +292,11 @@
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
 
+  /* nav: compact bar appears only after scrolling past the top */
+  var nq=false, root=document.documentElement;
+  function navFlag(){ nq=false; root.classList.toggle('v3-nav-fixed', window.scrollY>320); }
+  window.addEventListener('scroll',function(){ if(!nq){ nq=true; requestAnimationFrame(navFlag);} },{passive:true}); navFlag();
+
   /* hero intro + mouse parallax */
   var hero=page.querySelector('.v3-hero');
   if(hero){
