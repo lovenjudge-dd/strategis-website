@@ -1429,3 +1429,20 @@ html:has(.v3-page):not(.v3-nav-fixed) .lx-nav{top:auto}
 .v3-page .lx-rv.is-in .lx-h2,.v3-page .lx-rv.is-in.lx-h2{clip-path:inset(-20% -20% -30% -20%)}
 .v3-page .lx-h2{padding-bottom:.08em}
 .v3-page .lx-h2 em{padding-right:.06em}
+/* V3 AI + People: header row + equal-height bento */
+.v3-tools .v3-head--split>div{max-width:760px}
+.v3-tools__bento{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:stretch}
+.v3-tools__photo{margin:0;position:relative;border-radius:28px;overflow:hidden;min-height:440px}
+.v3-tools__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.v3-tools__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),transparent 30%,transparent 50%,rgba(20,20,17,.8))}
+.v3-tools__photo figcaption{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding:26px}
+.v3-tools__photo blockquote{position:static;margin:0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff;font-family:var(--v3-serif);font-weight:400;font-size:clamp(24px,2.2vw,34px);line-height:1.15;letter-spacing:-.02em;max-width:520px}
+.v3-tools__photo blockquote em{color:#c1d82f}
+.v3-tools__tag{align-self:flex-start;font-family:var(--lx-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--lx-ink)}
+.v3-tools__ai{display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:28px;background:var(--lx-ink)}
+.v3-tools__tag--dark{background:rgba(193,216,47,.14);color:#c1d82f}
+.v3-tools__ai .v3-tools__code{flex:1;display:flex}
+.v3-tools__ai .lx-code{flex:1;display:flex;flex-direction:column;box-shadow:none;border-color:rgba(255,255,255,.08)}
+.v3-tools__ai .lx-code__body{flex:1;min-height:0}
+@media (max-width:1024px){.v3-tools__bento{grid-template-columns:1fr}.v3-tools__photo{min-height:360px}}
+@media (max-width:767px){.v3-tools__photo{min-height:320px}.v3-tools__ai,.v3-tools__photo figcaption{padding:18px}}
