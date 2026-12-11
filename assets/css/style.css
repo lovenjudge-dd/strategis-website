@@ -1424,3 +1424,8 @@ html:has(.v3-page):not(.v3-nav-fixed) .lx-nav{top:auto}
 .v3-page .v3-hero__title .hl,.v3-page .v3-hero.is-in .v3-hero__title .hl{color:#c1d82f}
 /* V3: all green text uses brand lime #c1d82f */
 .v3-page .lx-h2 em,.v3-page .v3-tools__photo blockquote em,.v3-page .v3-note b,.v3-page .v3-hero__title .hl{color:#c1d82f}
+/* V3: heading reveal must not crop italic descenders / overhang */
+.v3-page .lx-rv .lx-h2,.v3-page .lx-rv.lx-h2{clip-path:inset(-10% -10% 110% -10%)}
+.v3-page .lx-rv.is-in .lx-h2,.v3-page .lx-rv.is-in.lx-h2{clip-path:inset(-20% -20% -30% -20%)}
+.v3-page .lx-h2{padding-bottom:.08em}
+.v3-page .lx-h2 em{padding-right:.06em}
