@@ -1422,3 +1422,5 @@ html:has(.v3-page):not(.v3-nav-fixed) .lx-nav{top:auto}
 .v3-page .v3-hero__title .hl,.v3-page .v3-hero.is-in .v3-hero__title .hl{background:none!important;color:var(--lx-lime-dim)}
 .v3-page .v3-hero__title .hl::after{display:none!important}
 .v3-page .v3-hero__title .hl,.v3-page .v3-hero.is-in .v3-hero__title .hl{color:#c1d82f}
+/* V3: all green text uses brand lime #c1d82f */
+.v3-page .lx-h2 em,.v3-page .v3-tools__photo blockquote em,.v3-page .v3-note b,.v3-page .v3-hero__title .hl{color:#c1d82f}
