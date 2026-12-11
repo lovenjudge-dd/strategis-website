@@ -1446,3 +1446,7 @@ html:has(.v3-page):not(.v3-nav-fixed) .lx-nav{top:auto}
 .v3-tools__ai .lx-code__body{flex:1;min-height:0}
 @media (max-width:1024px){.v3-tools__bento{grid-template-columns:1fr}.v3-tools__photo{min-height:360px}}
 @media (max-width:767px){.v3-tools__photo{min-height:320px}.v3-tools__ai,.v3-tools__photo figcaption{padding:18px}}
+/* V3 AI card: start the typing once the card is revealed */
+.v3-tools__ai.is-in .lx-code .ln{animation:lxCodeType 10s var(--d) steps(var(--n)) infinite}
+.v3-tools__ai.is-in .lx-code__chip circle.p{animation:lxRing 10s 5.6s infinite}
+.v3-tools__ai .lx-off,.v3-tools__ai.lx-off *{animation-play-state:running}
