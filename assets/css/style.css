@@ -1350,3 +1350,56 @@ button{font:inherit}
 @media (hover:none),(pointer:coarse){.v3-peek{display:none}.v3-row__av{width:52px;height:52px;opacity:1;border-radius:14px;object-fit:cover}.v3-row{grid-template-columns:52px 1fr}.v3-row__n,.v3-row i{display:none}.v3-row__t{grid-column:2;text-align:left;margin-top:-14px}}
 @media (max-width:1024px){.v3-team__top{grid-template-columns:1fr}.v3-lead:nth-child(2){transform:none}.v3-roster{margin-top:56px}}
 @media (max-width:767px){.v3-team__nums{gap:20px}.v3-row{grid-template-columns:52px 1fr;gap:4px 14px;padding:16px 0}.v3-row__n,.v3-row i{display:none}.v3-row__av{width:52px;height:52px;opacity:1;border-radius:14px;object-fit:cover;grid-row:1/3}.v3-row__t{text-align:left}.v3-row b{font-size:28px}}
+
+/* =====================================================================
+   V3 header: out of the box · big logo · burger + Let's Talk
+   ===================================================================== */
+html:has(.v3-page) .lx-nav{padding:22px 0;transition:padding .4s var(--lx-ease),background .4s,box-shadow .4s}
+html:has(.v3-page) .lx-nav__bar{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;padding:0}
+html:has(.v3-page) .lx-logo img{height:46px;transition:height .4s var(--lx-ease)}
+html:has(.v3-page) .lx-menu{display:none}
+html:has(.v3-page) .lx-nav__bar{gap:12px}
+html:has(.v3-page) .lx-nav__cta{display:block;margin-left:auto}
+html:has(.v3-page) .lx-burger{display:grid;place-content:center;gap:6px;width:56px;height:56px;border-radius:50%;background:var(--lx-lime);transition:transform .4s var(--lx-ease)}
+html:has(.v3-page) .lx-burger span{width:22px;margin:0;background:var(--lx-ink);transition:transform .4s var(--lx-ease),width .4s var(--lx-ease)}
+html:has(.v3-page) .lx-burger span:nth-child(2){width:14px;justify-self:end}
+html:has(.v3-page) .lx-burger:hover span:nth-child(2){width:22px}
+html:has(.v3-page) .lx-burger:hover{transform:rotate(90deg)}
+/* scrolled: soft glass strip, smaller logo */
+html.lx-scrolled:has(.v3-page) .lx-nav{padding:12px 0;background:rgba(243,244,246,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(28,28,25,.08)}
+html.lx-scrolled:has(.v3-page) .lx-logo img{height:32px}
+html:has(.v3-page) .v3-hero{padding-top:200px}
+
+/* full-screen menu */
+html:has(.v3-page) .lx-mnav{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-content:center;gap:0 8vw;padding:120px 6vw 60px;clip-path:circle(0% at calc(100% - 6vw) 50px);transform:none;transition:clip-path .8s var(--lx-ease)}
+html:has(.v3-page) .lx-mnav.is-open{clip-path:circle(150% at calc(100% - 6vw) 50px)}
+html:has(.v3-page) .lx-mnav>a,html:has(.v3-page) .lx-mnav details{grid-column:1}
+html:has(.v3-page) .lx-mnav summary,html:has(.v3-page) .lx-mnav>a{font-family:var(--v3-serif,'Instrument Serif',Georgia,serif);font-weight:400;font-size:clamp(40px,5.4vw,84px);line-height:1.05;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08);transition:color .3s,padding .4s var(--lx-ease)}
+html:has(.v3-page) .lx-mnav summary:hover,html:has(.v3-page) .lx-mnav>a:hover{color:var(--lx-lime);padding-left:18px}
+html:has(.v3-page) .lx-mnav summary::after{font-family:var(--lx-head);font-size:28px}
+html:has(.v3-page) .lx-mnav details a{font-size:18px}
+html:has(.v3-page) .lx-mnav>*{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .7s var(--lx-ease),color .3s,padding .4s var(--lx-ease)}
+html:has(.v3-page) .lx-mnav.is-open>*{opacity:1;transform:none}
+html:has(.v3-page) .lx-mnav.is-open>*:nth-child(2){transition-delay:.15s}html:has(.v3-page) .lx-mnav.is-open>*:nth-child(3){transition-delay:.2s}
+html:has(.v3-page) .lx-mnav.is-open>*:nth-child(4){transition-delay:.25s}html:has(.v3-page) .lx-mnav.is-open>*:nth-child(5){transition-delay:.3s}
+html:has(.v3-page) .lx-mnav.is-open>*:nth-child(6){transition-delay:.35s}html:has(.v3-page) .lx-mnav.is-open>*:nth-child(7){transition-delay:.4s}
+html:has(.v3-page) .lx-mnav.is-open>*:nth-child(8){transition-delay:.45s}
+html:has(.v3-page) .lx-mnav__close{top:22px;right:6vw;width:56px;height:56px;border-radius:50%;background:var(--lx-lime);color:var(--lx-ink);border:0;font-size:26px;opacity:1!important;transform:none!important}
+html:has(.v3-page) .lx-mnav::after{content:"Boston · 240 Heath St., Suite 303\A Miami · 4300 Biscayne Blvd., Suite 203\A\A 781.297.9200\A info@strategisadv.com";white-space:pre-line;grid-column:2;grid-row:1/span 7;align-self:end;font-family:var(--lx-mono);font-size:13px;line-height:1.9;color:rgba(255,255,255,.6);border-left:1px solid rgba(255,255,255,.12);padding-left:32px}
+@media (max-width:1024px){
+  html:has(.v3-page) .lx-mnav{grid-template-columns:1fr;align-content:start}
+  html:has(.v3-page) .lx-mnav::after{grid-column:1;grid-row:auto;border:0;padding:30px 0 0}
+}
+@media (max-width:767px){
+  html:has(.v3-page) .lx-logo img{height:30px}
+  html:has(.v3-page) .lx-nav__cta .lx-roll{display:none}
+  html:has(.v3-page) .lx-nav__cta .lx-btn{padding:6px}
+  html:has(.v3-page) .lx-burger,html:has(.v3-page) .lx-mnav__close{width:48px;height:48px}
+  html:has(.v3-page) .v3-hero{padding-top:140px}
+}
+html:has(.v3-page) .v3-hero{padding-top:70px}
+.v3-page .v3-hero__title{font-size:clamp(60px,7.2vw,116px)}
+.v3-page .v3-hero__title .hl::after{display:none}
+.v3-page .v3-hero__title .hl{background:linear-gradient(var(--lx-lime),var(--lx-lime)) 0 88%/0% .3em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.1s .5s var(--lx-ease)}
+.v3-page .v3-hero.is-in .v3-hero__title .hl{background-size:100% .3em}
+@media (max-width:767px){html:has(.v3-page) .v3-hero{padding-top:40px}}
