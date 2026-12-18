@@ -292,6 +292,18 @@
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
 
+  /* reveal direction by column: left half -> from left, right half -> from right */
+  if(innerWidth>=768){
+    $$('.lx-rv',page).forEach(function(el){
+      if(el.classList.contains('is-in')) return;
+      var box=el.parentElement.getBoundingClientRect(), r=el.getBoundingClientRect();
+      if(!box.width || r.width>box.width*.8) return;
+      var c=r.left+r.width/2, mid=box.left+box.width/2;
+      if(c<mid-box.width*.08) el.classList.add('v3-from-l');
+      else if(c>mid+box.width*.08) el.classList.add('v3-from-r');
+    });
+  }
+
   /* nav: compact bar appears only after scrolling past the top */
   var nq=false, root=document.documentElement;
   function navFlag(){ nq=false; root.classList.toggle('v3-nav-fixed', window.scrollY>320); }
