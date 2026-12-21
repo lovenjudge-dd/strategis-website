@@ -352,17 +352,21 @@
     b.addEventListener('mouseleave',function(){b.style.setProperty('--mgx','0px');b.style.setProperty('--mgy','0px');});
   });
 
-  /* team roster: floating photo follows cursor */
-  var peek=page.querySelector('.v3-peek'), pimg=peek&&peek.querySelector('img'), kq=null, kx=0, ky=0, lastX=0;
-  if(peek){
-    $$('.v3-row',page).forEach(function(row){
-      var src=row.getAttribute('data-img');
-      row.addEventListener('mouseenter',function(){ if(pimg.getAttribute('src')!==src) pimg.src=src; peek.classList.add('is-on'); });
-      row.addEventListener('mouseleave',function(){ peek.classList.remove('is-on'); });
-      row.addEventListener('mousemove',function(e){ kx=e.clientX; ky=e.clientY; if(kq) return; kq=requestAnimationFrame(function(){
-        var r=Math.max(-10,Math.min(10,(kx-lastX)*.6)); lastX=kx;
-        peek.style.setProperty('--kx',kx+'px'); peek.style.setProperty('--ky',ky+'px'); peek.style.setProperty('--kr',r.toFixed(1)+'deg'); kq=null; }); },{passive:true});
+  /* team roster: floating photo follows cursor (preloaded, stays on while inside the list) */
+  var peek=page.querySelector('.v3-peek'), roster=page.querySelector('.v3-roster');
+  if(peek && roster){
+    var rows=$$('.v3-row',page), imgs={}, kq=null, kx=0, ky=0, lastX=0;
+    peek.innerHTML='';
+    rows.forEach(function(row){
+      var src=row.getAttribute('data-img'); if(!src||imgs[src]) return;
+      var im=new Image(); im.src=src; im.alt=''; im.decoding='async'; peek.appendChild(im); imgs[src]=im;
     });
+    function show(src){ Object.keys(imgs).forEach(function(k){ imgs[k].classList.toggle('is-on',k===src); }); }
+    rows.forEach(function(row){ row.addEventListener('mouseenter',function(){ show(row.getAttribute('data-img')); peek.classList.add('is-on'); }); });
+    roster.addEventListener('mouseleave',function(){ peek.classList.remove('is-on'); });
+    roster.addEventListener('mousemove',function(e){ kx=e.clientX; ky=e.clientY; if(kq) return; kq=requestAnimationFrame(function(){
+      var r=Math.max(-8,Math.min(8,(kx-lastX)*.5)); lastX=kx;
+      peek.style.setProperty('--kx',kx+'px'); peek.style.setProperty('--ky',ky+'px'); peek.style.setProperty('--kr',r.toFixed(1)+'deg'); kq=null; }); },{passive:true});
   }
 
   /* results section scroll progress */
