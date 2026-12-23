@@ -1497,3 +1497,4 @@ html:has(.v3-page):not(.v3-nav-fixed) .lx-nav{top:auto}
 @media (prefers-reduced-motion:reduce){.v3-page .v3-peek{transition:transform .2s ease}}
 /* all numbers in sans-serif (Urbanist) */
 .v3-page :is(.v3-stat b,.v3-team__nums b,.v3-float--roi b),.v3-page [data-count]{font-family:var(--lx-head)!important;font-weight:700;font-variation-settings:normal;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.04em}
+.v3-page .v3-results .v3-stat b{font-size:clamp(44px,4.6vw,76px)!important;white-space:nowrap}
