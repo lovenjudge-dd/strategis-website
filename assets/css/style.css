@@ -1498,3 +1498,19 @@ html:has(.v3-page):not(.v3-nav-fixed) .lx-nav{top:auto}
 /* all numbers in sans-serif (Urbanist) */
 .v3-page :is(.v3-stat b,.v3-team__nums b,.v3-float--roi b),.v3-page [data-count]{font-family:var(--lx-head)!important;font-weight:700;font-variation-settings:normal;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.04em}
 .v3-page .v3-results .v3-stat b{font-size:clamp(44px,4.6vw,76px)!important;white-space:nowrap}
+/* ---- V3 responsive fixes ---- */
+.v3-page .v3-results .v3-stat b{font-size:clamp(34px,4.6vw,76px)!important}
+.v3-tools__bento>*,.v3-tools__ai .lx-code,.v3-tools__ai .v3-tools__code{min-width:0}
+@media (max-width:1024px){.v3-tools__bento{grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:1100px) and (min-width:768px){.v3-page .v3-results .v3-stat{padding:24px}}
+@media (max-width:767px){
+  .v3-page .v3-float--roi{left:14px;top:150px;bottom:auto;min-width:0;padding:12px 16px}
+  .v3-page .v3-float--roi b{font-size:30px}
+  .v3-page .v3-float--chips{display:none}
+  .v3-lead figcaption{left:14px;right:14px;bottom:14px}
+  .v3-page .v3-lead figcaption b{font-size:clamp(17px,5vw,24px);line-height:1.1;overflow-wrap:break-word}
+  .v3-lead figcaption small{font-size:10px}
+  .lx-code__bar{overflow:hidden;white-space:nowrap}
+  .v3-team__nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+}
+@media (max-width:360px){html:has(.v3-page) .lx-burger,html:has(.v3-page) .lx-mnav__close{width:44px;height:44px}html:has(.v3-page) .lx-nav__cta .lx-btn{padding:4px}}
