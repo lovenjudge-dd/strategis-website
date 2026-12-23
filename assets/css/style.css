@@ -1494,3 +1494,4 @@ html:has(.v3-page):not(.v3-nav-fixed) .lx-nav{top:auto}
 .v3-page .lx-rv.v3-from-r:not(.is-in){transform:translate3d(40px,0,0)}
 .v3-page .lx-rv:is(.v3-from-l,.v3-from-r) :is(.lx-h2,img),.v3-page .lx-rv:is(.v3-from-l,.v3-from-r).lx-h2{clip-path:none!important;transform:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){.v3-page .lx-rv:is(.v3-from-l,.v3-from-r){transform:none!important;transition:opacity .3s!important}}
+@media (prefers-reduced-motion:reduce){.v3-page .v3-peek{transition:transform .2s ease}}
