@@ -1514,3 +1514,13 @@ html:has(.v3-page):not(.v3-nav-fixed) .lx-nav{top:auto}
   .v3-team__nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 }
 @media (max-width:360px){html:has(.v3-page) .lx-burger,html:has(.v3-page) .lx-mnav__close{width:44px;height:44px}html:has(.v3-page) .lx-nav__cta .lx-btn{padding:4px}}
+/* mobile: know note above photo, results inner padding, less empty space */
+.v3-know__img .v3-note{position:relative;z-index:3}
+@media (max-width:767px){
+  .v3-know__img .v3-note{margin:-28px 14px 0;inset:auto;left:0;right:0;width:auto;max-width:none}
+  .v3-page .v3-results{padding:64px 0 24px}
+  .v3-page .v3-results>.lx-wrap{padding:0 18px}
+  .v3-page .v3-results .v3-stat{padding:24px}
+  .v3-page .v3-case__txt{padding:24px}
+  .v3-page .v3-results__head{margin-bottom:32px}
+}
