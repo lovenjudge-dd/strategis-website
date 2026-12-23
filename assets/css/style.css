@@ -1495,3 +1495,5 @@ html:has(.v3-page):not(.v3-nav-fixed) .lx-nav{top:auto}
 .v3-page .lx-rv:is(.v3-from-l,.v3-from-r) :is(.lx-h2,img),.v3-page .lx-rv:is(.v3-from-l,.v3-from-r).lx-h2{clip-path:none!important;transform:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){.v3-page .lx-rv:is(.v3-from-l,.v3-from-r){transform:none!important;transition:opacity .3s!important}}
 @media (prefers-reduced-motion:reduce){.v3-page .v3-peek{transition:transform .2s ease}}
+/* all numbers in sans-serif (Urbanist) */
+.v3-page :is(.v3-stat b,.v3-team__nums b,.v3-float--roi b),.v3-page [data-count]{font-family:var(--lx-head)!important;font-weight:700;font-variation-settings:normal;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.04em}
